@@ -1,14 +1,39 @@
 pipeline {
     agent any
+
     stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
         stage('Build') {
-            steps { echo "Building..." }
+            steps {
+                echo "Nothing to build in this simple project"
+            }
         }
+
         stage('Test') {
-            steps { echo "Testing..." }
+            steps {
+                sh 'bash tests/test.sh'
+            }
         }
-        stage('Deploy') {
-            steps { echo "Deploying..." }
+
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: '**/*.sh', fingerprint: true
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "Pipeline completed successfully."
+        }
+        failure {
+            echo "Pipeline failed."
         }
     }
 }
+
